@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>俄语 A1｜日常学习词汇练习</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fb;color:#173e3d;font:16px/1.65 system-ui,sans-serif}main{max-width:710px;margin:auto;padding:20px 14px 60px}header,article,aside{border-radius:20px;padding:clamp(18px,4vw,30px);margin-bottom:16px;background:white;border:1px solid #dee5dd}header{background:#233f80;color:white;position:relative;overflow:hidden}small{font:bold 13px system-ui;letter-spacing:1px;color:#38746b}header small{color:#dce7ff}h1{font: bold clamp(34px,8vw,52px) Georgia;margin:12px 0;color:#ffe0a1}p{margin:8px 0}svg{float:right;width:26%;max-width:130px}nav{background:#f2f5fb;position:sticky;top:0;padding:10px 5px;z-index:1;font-weight:bold}progress{display:block;width:100%;accent-color:#107667;height:12px}article{scroll-margin-top:85px}h2{font: bold 23px/1.4 Georgia;margin:14px 0}label,button{display:block;border:1px solid #cddbd6;border-radius:12px;padding:11px 14px;margin:9px 0;cursor:pointer;font-size:17px}input{accent-color:#12685c;margin-right:12px}label:has(:checked){background:#e1f3ed;border-color:#107667}label:has(:disabled){cursor:default}label.bad,#warn{color:#a32e17;background:#fff0e9;border-color:#d77c65}label.good{background:#def5e7;border-color:#268461}button{background:#3157a4;color:white;font-weight:bold;width:100%}button+button{background:white;color:#3157a4}aside{background:#fff1ce}#warn:not(:empty){padding:8px}section{font-size:15px;border-top:1px dashed #b7ccc4;padding-top:12px;margin-top:18px}b{color:#12685c}
+</style>
+<body><main><header>
+<small>РУССКИЙ ЯЗЫК　/　A1</small><h1 lang="ru">Учимся вместе!</h1><strong>俄语日常学习词汇练习</strong>
+<p lang="ru">читать　·　писать　·　слушать</p>
+<p>根据情境区分阅读、书写和听，并选用正确的动词形式。每题单选，交卷前可以改选。</p></header>
+<nav><div id="status"></div><progress id="meter"></progress><div id="warn" role="alert"></div></nav>
+<div id="summary"></div><div id="list"></div><div id="actions"></div></main>
+<script>
+const q=[
+['基础理解','选择正确的中文意思。','Я читаю газету.',1,'我在读报纸。',['我在写文章。','我在读报纸。','我在听新闻。','我在买报纸。'],['写文章是 пишу статью，动作和对象都不同。','читаю 是 читать 的第一人称单数形式，газету 是 газета（报纸）的第四格。','听新闻是 слушаю новости。','买报纸要用 покупаю газету，原句强调阅读。']],
+['基础理解','安娜正在做什么？','Анна пишет новые слова.',3,'安娜在书写新单词。',['安娜在听新单词的发音。','安娜在朗读新单词。','安娜在背诵新单词。','安娜在书写新单词。'],['听要用 слушает。','朗读是 читает вслух。','背单词可说 учит слова，原句没有强调记忆。','пишет 是 писать 的第三人称单数形式，与 Анна 搭配。новые слова 是新单词。']],
+['日常情境辨析','听力课上，你戴着耳机，闭上眼睛专心听录音里的两个人说话。','Я _____ диалог.',0,'我在听对话。',['слушаю','читаю','пишу','слушает'],['听录音用 слушать，主语 Я 对应 слушаю。','читаю 是阅读，这里没有看文字。','пишу 是书写，这里没有记录对话。','слушает 是第三人称单数形式，不能与 Я 搭配。']],
+['日常情境辨析','老师布置了造句作业。你拿出笔，正在本子上写下第一个句子。','Я _____ первое предложение в тетради.',2,'我正在本子上写第一个句子。',['читаю','слушаю','пишу','пишет'],['читаю 指阅读，题目强调落笔书写。','слушаю 指听，与拿笔写句子不符。','писать 表示写，主语 Я 对应 пишу。в тетради 表示在本子上。','пишет 与 он 或 она 搭配，不与 Я 搭配。']],
+['新场景迁移','在莫斯科的博物馆里，你和朋友一起仔细阅读展品旁的说明牌。现场没有语音讲解。','Мы _____ текст на табличке.',1,'我们在阅读说明牌上的文字。',['слушаем','читаем','пишем','читаю'],['слушаем 表示我们在听，现场没有语音讲解。','阅读说明牌也用 читать。主语 Мы 是我们，对应 читаем。','пишем 表示我们在写，参观者是在看已有的文字。','читаю 表示我在读，与复数主语 Мы 不一致。']]
+]
+const options=q.map(x=>x[5]),letters='ABCD',el=id=>document.getElementById(id),all=q.map((_,i)=>i)
+let answers,ids,done
+function explain(i){
+ const [,,line,right,cn,opts,reasons]=q[i]
+ return '<section><b lang="ru">'+line.replace('_____',opts[right])+'</b><p>'+cn+'</p>'+reasons.map((r,k)=>'<p><strong>'+letters[k]+(k===right?' ✓':'')+'</strong>　'+r+'</p>').join('')+'</section>'
+}
+function update(){
+ let n=Object.keys(answers).length
+ el('status').textContent=(done?'已交卷':ids.length===5?'全部练习':'错题重练')+'　'+n+' / '+ids.length+'　·　每题 1 分'
+ el('meter').max=ids.length;el('meter').value=n;el('warn').textContent=''
+}
+function start(a){ids=a;answers={};done=false;draw()}
+function draw(){
+ update()
+ let wrong=ids.filter(i=>answers[i]!==q[i][3])
+ el('summary').innerHTML=done?'<aside role="status"><strong>本轮得分　'+(ids.length-wrong.length)+' / '+ids.length+'</strong>　'+(wrong.length?'错题为第 '+wrong.map(i=>i+1).join('、')+' 题':'全部答对，Отлично！')+'</aside>':''
+ el('list').innerHTML=ids.map(i=>{
+ let [stage,hint,line,right]=q[i]
+ return '<article id="item'+i+'" role="group" aria-labelledby="title'+i+'"><small>0'+(i+1)+'　/　'+stage+'</small><p>'+hint+'</p><h2 lang="ru" id="title'+i+'">'+line+'</h2>'+options[i].map((o,k)=>{
+ let chosen=answers[i]===k
+ return '<label class="'+(done?k===right?'good':chosen?'bad':'':'')+'"><input type="radio" name="q'+i+'" value="'+k+'" '+(chosen?'checked ':'')+(done?'disabled':'')+'>'+letters[k]+'　'+o+(done?(chosen?'　你的选择':'')+(k===right?'　✓ 正确答案':chosen?'　✗':''):'')+'</label>'
+ }).join('')+(done?explain(i):'')+'</article>'
+ }).join('')
+ el('actions').replaceChildren()
+ function button(title,fn){let b=document.createElement('button');b.textContent=title;b.onclick=fn;el('actions').append(b)}
+ if(!done)button('交卷并查看解析',()=>{
+ let missing=ids.filter(i=>answers[i]===undefined)
+ if(missing.length){el('warn').textContent='请先完成第 '+missing.map(i=>i+1).join('、')+' 题';let box=el('item'+missing[0]);box.querySelector('input').focus({preventScroll:true});box.scrollIntoView({block:'center'});return}
+ done=true;draw()
+ })
+ else{if(wrong.length)button('只练错题',()=>start(wrong));button('全部重做',()=>start(all))}
+ window.scrollTo(0,0)
+}
+el('list').onchange=e=>{answers[e.target.name.slice(1)]=Number(e.target.value);update()}
+start(all)
+</script></body></html>
